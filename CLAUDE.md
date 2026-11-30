@@ -62,6 +62,7 @@ Rules: >10 turns discussion → create a `sessions/` file and append incremental
 - **Mainland reachability**: avoid `*.workers.dev` / `*.vercel.app` / Google CDN (DNS pollution / wall). Models go via our own domain + same-origin fallback.
 - **Under a TUN proxy `dig` is untrustworthy** (fake-ip `198.18.x.x`) — check DNS state via DoH (dns.google / alidns.com).
 - **New CF deploys** land on `*.workers.dev` (Pages merged into Workers; the "Upload assets" entry is gone) — confirm the actual URL via the API.
+- **IndexNow only reaches Bing/Yandex.** It does nothing for Google — a page can sit at "URL is unknown to Google" indefinitely after an IndexNow ping. Google-side submission is the sitemap (passive) plus "Request indexing" in Search Console, which is UI-only with no API. Verify with `gsc inspect` before assuming a new page is live in search.
 
 ## Current Version
 

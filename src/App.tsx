@@ -11,6 +11,7 @@ import { DEFAULT_KEYMAP, displayKey, loadKeymap, saveKeymap, type KbAction } fro
 import { KbGuide } from './components/KbGuide';
 import { SettingsPanel } from './components/SettingsPanel';
 import { HelpModal } from './components/HelpModal';
+import { LoadingAd } from './components/LoadingAd';
 import { renderHandArt } from './components/HandArt';
 import {
   roundRectPath,
@@ -2291,6 +2292,12 @@ export default function App() {
                 </a>
               </>
             )}
+            {/* Loading-screen ad (2026-12-04) — the one in-app surface allowed
+                to carry a unit: 63% of loads last >=3s and every player passes
+                through here. It sits BELOW the card, never over it or over the
+                instrument, and unmounts the moment the card starts fading, so
+                it can never overlap the play area. */}
+            {loadingVisible && !loadingFading && <LoadingAd />}
             </div>
           </div>
         )}

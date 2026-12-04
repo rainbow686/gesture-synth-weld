@@ -6,6 +6,18 @@ export const ENABLE_EXTERNAL_SCRIPTS = import.meta.env.VITE_ENABLE_EXTERNAL_SCRI
 // AdSense publisher ID (approved 2026-09-11)
 export const EXTERNAL_SCRIPT_CLIENT_ID = 'ca-pub-4516753695428109';
 
+/* Ad unit shown in the loading screen while the hand-tracking model
+ * downloads. The loading screen is the one place every player passes
+ * through and 63% of loads last >=3s, so it is the only in-app surface
+ * that can carry a unit without covering the instrument itself.
+ *
+ * TEMPORARY: this borrows the homepage reading-area slot (gsw-read-1)
+ * until a dedicated `gsw-load-1` unit exists in the AdSense account.
+ * Reports for this slot therefore mix the two placements — separate them
+ * with the date the loading unit went live. Swap this constant once the
+ * new unit is created; no other change is needed. */
+export const LOADING_AD_SLOT = '1346129383';
+
 /* ─── Pro (hosted build) link ─────────────────────────────────────────
  *
  * The free site advertises the hosted Pro build but never gates anything.

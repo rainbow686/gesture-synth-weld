@@ -534,6 +534,28 @@ body {
   opacity: 0;
   pointer-events: none;
 }
+/* Loading-screen ad (2026-12-04) — the only in-app surface allowed to carry
+   a unit: every player passes through here and 63% of loads last >=3s. It
+   sits BELOW the card, never over it. The pending box reserves a small strip
+   so a late fill does not shove the card around; it collapses as soon as
+   AdSense reports "unfilled" or the fill times out (blocked / never sold). */
+.loading-ad {
+  display: flex;
+  justify-content: center;
+  max-width: 92vw;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.loading-ad .adsbygoogle {
+  margin: 0 auto;
+}
+.loading-ad-pending {
+  min-height: 120px;
+}
+/* Too short for brand + card + unit without pushing Cancel off screen. */
+@media (max-height: 620px) {
+  .loading-ad { display: none; }
+}
 /* Static hairline divider framing the carousel zone. */
 .loading-divider {
   width: 100%;

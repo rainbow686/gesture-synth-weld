@@ -45,7 +45,10 @@ export function LoadingAd() {
     const read = () => {
       const status = el.getAttribute('data-ad-status');
       if (status === 'filled') setState((s) => (s === 'filled' ? s : 'filled'));
-      else if (status === 'unfilled') setState((s) => (s === 'empty' ? s : 'empty'));
+      // AdSense reports more than one "no ad" state: `unfilled`, and the newer
+      // `unfill-optimized` (the request was suppressed to optimise fill). Match
+      // the prefix — otherwise the box keeps reserving space until the timeout.
+      else if (status && status.startsWith('unfill')) setState((s) => (s === 'empty' ? s : 'empty'));
     };
 
     const push = () => {

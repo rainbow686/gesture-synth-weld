@@ -74,7 +74,7 @@ import {
   trackCrossPromoClick,
   type KeyboardModeSource,
 } from './analytics';
-import { ADVENT_URL, adventPromoActive, AFFILIATE_URL, proUrl } from './config';
+import { ADVENT_URL, adventDoorsLeft, adventPromoActive, AFFILIATE_URL, proUrl } from './config';
 
 /* Keys KeyboardSource maps — their default browser behavior (page
  * scrolling for ↑/↓/Space) is blocked while keyboard mode is active.
@@ -2229,10 +2229,13 @@ export default function App() {
                     data-tip="A friendship advent calendar — 24 doors your friends fill with notes"
                   >
                     <span className="advent-entry-title">
-                      <span aria-hidden="true">🎄</span> 24 notes from your friends. One door a day.
+                      <span className="advent-entry-tree" aria-hidden="true">🎄</span>{' '}
+                      24 notes from your friends. One door a day.
                     </span>
                     <span className="advent-entry-sub">
-                      <strong>Free advent calendar</strong> · one link, no signup — friendshipadvent.com
+                      Free · no signup ·{' '}
+                      <span className="advent-entry-count">{adventDoorsLeft()} doors left</span>{' '}
+                      — friendshipadvent.com
                     </span>
                   </a>
                 )}

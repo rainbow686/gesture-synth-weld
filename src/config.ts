@@ -70,3 +70,17 @@ const ADVENT_END = Date.parse('2026-12-25T00:00:00');
 export function adventPromoActive(now = Date.now()): boolean {
   return now < ADVENT_END;
 }
+
+/**
+ * Doors still waiting to be opened, counting today's.
+ * 24 on December 1, 1 on Christmas Eve — after that the card is gone, so
+ * there is no zero case to render.
+ *
+ * The card shows this so it reads as a live thing with a deadline rather
+ * than a static banner: the number drops every morning on its own.
+ */
+export function adventDoorsLeft(now = Date.now()): number {
+  const d = new Date(now);
+  if (d.getMonth() !== 11) return 24;
+  return Math.max(1, 25 - d.getDate());
+}

@@ -71,9 +71,10 @@ import {
   trackProGateClicked,
   trackProGateOutbound,
   trackAffiliateClick,
+  trackCrossPromoClick,
   type KeyboardModeSource,
 } from './analytics';
-import { AFFILIATE_URL, proUrl } from './config';
+import { ADVENT_URL, adventPromoActive, AFFILIATE_URL, proUrl } from './config';
 
 /* Keys KeyboardSource maps — their default browser behavior (page
  * scrolling for ↑/↓/Space) is blocked while keyboard mode is active.
@@ -2211,6 +2212,30 @@ export default function App() {
                     ? 'Hold 1-7 to play · [ ] major-minor · 8/9/0/- style · Shift octave · arrows volume/filter · Space stop'
                     : 'Allow camera access to start playing with hand gestures'}
                 </p>
+                {/* December cross-promo (2026-12-04) — a friendship advent
+                    calendar by the same maker, live only Dec 1–24. It sits
+                    in the first slot below the START button so it is the
+                    most visible thing after the instrument itself, and it
+                    removes ITSELF on Christmas Day via adventPromoActive —
+                    no cleanup commit in January. Tagged separately from the
+                    affiliate pill so the two never mix in the reports. */}
+                {!keyboardMode && adventPromoActive() && (
+                  <a
+                    className="advent-entry"
+                    href={ADVENT_URL}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => trackCrossPromoClick('landing_december')}
+                    data-tip="A friendship advent calendar — 24 doors your friends fill with notes"
+                  >
+                    <span className="advent-entry-title">
+                      <span aria-hidden="true">🎄</span> 24 notes from your friends. One door a day.
+                    </span>
+                    <span className="advent-entry-sub">
+                      <strong>Free advent calendar</strong> · one link, no signup — friendshipadvent.com
+                    </span>
+                  </a>
+                )}
                 {/* LANDING hint — TIME-based conversion assist: shows
                     while the announcement is active (14-day window), then
                     stops on its own. No ✕, no dismissal — it can't be

@@ -2447,6 +2447,61 @@ body {
   .pro-entry-sheen { animation: none; opacity: 0; }
 }
 
+/* December cross-promo (2026-12-04) — a friendship advent calendar by the
+   same maker, live only Dec 1–24 (the card removes itself; see config.ts).
+   Deliberately a CARD, not a third pill: next to the solid gold Pro capsule
+   and the amber affiliate pill, another capsule would read as one more
+   footnote. Warm red is the one hue this cyan/amber screen does not already
+   use, and the slow glow makes it the loudest thing below START without
+   touching START itself. */
+.advent-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 12px;
+  width: min(400px, 90vw);
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #c9184a 0%, #a4133c 55%, #7a0c2e 100%);
+  border: 1px solid rgba(255, 178, 190, 0.9);
+  border-radius: 14px;
+  color: #fff1f3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(201, 24, 74, 0.45), 0 2px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  animation: advent-pulse 3.4s ease-in-out infinite;
+}
+.advent-entry-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.advent-entry-sub {
+  color: rgba(255, 226, 232, 0.78);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+.advent-entry:hover,
+.advent-entry:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 0 34px rgba(255, 90, 122, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+@keyframes advent-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 24, 74, 0.4), 0 2px 10px rgba(0, 0, 0, 0.4); }
+  50%      { box-shadow: 0 0 30px rgba(255, 96, 128, 0.6), 0 2px 10px rgba(0, 0, 0, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent-entry { animation: none; }
+}
+
 /* Affiliate pill (2026-11-19) — a real second option, not a footnote.
    Same footprint as the gold Pro capsule but outline-only: amber border and
    text on a faint tint, no fill, no sheen. That reads as "another thing you

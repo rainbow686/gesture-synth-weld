@@ -48,3 +48,25 @@ export function proUrl(content: string): string {
 
 /** Affiliate destination for the landing-screen line. */
 export const AFFILIATE_URL = 'https://www.pluginboutique.com/?a_aid=iw3298ya3o9h5';
+
+/* ─── December cross-promo (2026-12-04) ───────────────────────────────
+ *
+ * A friendship advent calendar by the same maker. It only exists from
+ * December 1 to 24 — after Christmas Eve the house has no doors left to
+ * open — so the landing card is time-boxed to the same window and
+ * retires itself. Nothing to remember in January.
+ *
+ * UTM-tagged so the other site can see which surface sent the visit. */
+
+const ADVENT_URL_BASE = 'https://friendshipadvent.com/';
+
+/** Landing card destination, tagged for the advent site's analytics. */
+export const ADVENT_URL = `${ADVENT_URL_BASE}?utm_source=gesturesynthweld&utm_medium=in-app&utm_campaign=advent-2026-12&utm_content=landing`;
+
+/** Local midnight after December 24 — the card disappears on its own. */
+const ADVENT_END = Date.parse('2026-12-25T00:00:00');
+
+/** True while the December cross-promo is still worth showing. */
+export function adventPromoActive(now = Date.now()): boolean {
+  return now < ADVENT_END;
+}

@@ -306,6 +306,15 @@ export function trackAffiliateClick(location: AffiliateLocation): void {
   track('affiliate_click', { location });
 }
 
+/** December cross-promo to the friendship advent calendar (2026-12-04).
+ *  Own event name so these clicks never mix into the affiliate numbers —
+ *  the two sit on the same screen and would otherwise be indistinguishable. */
+export type CrossPromoLocation = 'landing_december';
+
+export function trackCrossPromoClick(location: CrossPromoLocation): void {
+  track('cross_promo_click', { location });
+}
+
 /* ─── Local recordings library events (2026-08-17) ────────────────────
  *
  * Finished recordings auto-save to browser IndexedDB (zero upload); a
